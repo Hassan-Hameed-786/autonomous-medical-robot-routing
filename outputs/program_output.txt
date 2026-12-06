@@ -1,0 +1,76 @@
+Roll number r = 231814
+
+Node states:
+  S  Charging Station  0 (clear)
+  P  Pharmacy          0 (clear)
+  D  Emergency Unit    0 (clear)
+  A  Admin Block       0 (clear)
+  B  Blood Bank        0 (clear)
+  C  CT-Scan Room      1 (blocked)
+  E  Elevator Hall     0 (clear)
+  F  First-Aid Store   0 (clear)
+  G  General Ward      0 (clear)
+  H  Hazmat Store      1 (blocked)
+  I  ICU Corridor      0 (clear)
+  J  Junction Hall     0 (clear)
+  K  Kitchen           1 (blocked)
+  L  Lift Lobby        0 (clear)
+  M  Maternity Wing    0 (clear)
+
+Ordered edge list:  c(Ei) = 1 + int(r[(i-1) mod 6])
+  E1  S->A   r[0] = 2   c = 1 + 2 = 3
+  E2  S->B   r[1] = 3   c = 1 + 3 = 4
+  E3  S->C   r[2] = 1   c = 1 + 1 = 2
+  E4  A->E   r[3] = 8   c = 1 + 8 = 9
+  E5  B->F   r[4] = 1   c = 1 + 1 = 2
+  E6  B->G   r[5] = 4   c = 1 + 4 = 5
+  E7  C->P   r[0] = 2   c = 1 + 2 = 3
+  E8  E->F   r[1] = 3   c = 1 + 3 = 4
+  E9  F->G   r[2] = 1   c = 1 + 1 = 2
+  E10 G->P   r[3] = 8   c = 1 + 8 = 9
+  E11 P->H   r[4] = 1   c = 1 + 1 = 2
+  E12 P->I   r[5] = 4   c = 1 + 4 = 5
+  E13 P->J   r[0] = 2   c = 1 + 2 = 3
+  E14 H->D   r[1] = 3   c = 1 + 3 = 4
+  E15 I->K   r[2] = 1   c = 1 + 1 = 2
+  E16 I->L   r[3] = 8   c = 1 + 8 = 9
+  E17 J->L   r[4] = 1   c = 1 + 1 = 2
+  E18 J->M   r[5] = 4   c = 1 + 4 = 5
+  E19 K->D   r[0] = 2   c = 1 + 2 = 3
+  E20 L->D   r[1] = 3   c = 1 + 3 = 4
+  E21 M->L   r[2] = 1   c = 1 + 1 = 2
+
+Heuristic tables (min hops to goal, obstacles ignored):
+        S  P  D  A  B  C  E  F  G  H  I  J  K  L  M
+h_P(v)  2  0  0  4  2  1  3  2  1  0  0  0  0  0  0
+h_D(v)  4  2  0  6  4  3  5  4  3  1  2  2  1  1  2
+
+===== BFS =====
+  S->P  path: S->B->G->P     hops = 3  cost = 18  expanded (7): S, A, B, E, F, G, P
+  P->D  path: P->I->L->D     hops = 3  cost = 18  expanded (6): P, I, J, L, M, D
+
+===== DFS =====
+  S->P  path: S->A->E->F->G->P hops = 5  cost = 27  expanded (6): S, A, E, F, G, P
+  P->D  path: P->I->L->D     hops = 3  cost = 18  expanded (4): P, I, L, D
+
+===== GBFS =====
+  S->P  path: S->B->G->P     hops = 3  cost = 18  expanded (4): S, B, G, P
+  P->D  path: P->I->L->D     hops = 3  cost = 18  expanded (4): P, I, L, D
+
+===== A* =====
+  S->P  path: S->B->F->G->P  hops = 4  cost = 17  expanded (7): S, B, A, F, G, E, P
+  P->D  path: P->J->L->D     hops = 3  cost = 9   expanded (5): P, J, L, I, D
+
+Method        S->P path  P->D path  Hops     Cost Expanded Min-cost guaranteed
+   BFS       S->B->G->P P->I->L->D 3+3=6 18+18=36   7+6=13   No (min-hop only)
+   DFS S->A->E->F->G->P P->I->L->D 5+3=8 27+18=45   6+4=10                  No
+  GBFS       S->B->G->P P->I->L->D 3+3=6 18+18=36    4+4=8                  No
+    A*    S->B->F->G->P P->J->L->D 4+3=7  17+9=26   7+5=12                 Yes
+
+Verification (exhaustive list of obstacle-free routes):
+  S->B->F->G->P  hops = 4  cost = 17
+  S->B->G->P     hops = 3  cost = 18
+  S->A->E->F->G->P hops = 5  cost = 27
+  P->J->L->D     hops = 3  cost = 9
+  P->J->M->L->D  hops = 4  cost = 14
+  P->I->L->D     hops = 3  cost = 18
