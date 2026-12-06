@@ -93,12 +93,12 @@ The search functions are based on the graph-search functions of [aima-python](ht
 
 ## Results
 
-| Method | S → P route | P → D route | Hops | Cost | Nodes expanded | Minimum cost guaranteed |
+| Method | S → P route | P → D route | Hops | Cost | Expanded | Min cost? |
 |---|---|---|:-:|:-:|:-:|:-:|
-| BFS | S → B → G → P | P → I → L → D | 3 + 3 = 6 | 18 + 18 = 36 | 7 + 6 = 13 | no (minimum hops only) |
-| DFS | S → A → E → F → G → P | P → I → L → D | 5 + 3 = 8 | 27 + 18 = 45 | 6 + 4 = 10 | no |
-| GBFS | S → B → G → P | P → I → L → D | 3 + 3 = 6 | 18 + 18 = 36 | 4 + 4 = 8 | no |
-| **A*** | S → B → F → G → P | P → J → L → D | 4 + 3 = 7 | 17 + 9 = **26** | 7 + 5 = 12 | **yes** |
+| BFS | S→B→G→P | P→I→L→D | 3+3=6 | 18+18=36 | 7+6=13 | no (fewest hops) |
+| DFS | S→A→E→F→G→P | P→I→L→D | 5+3=8 | 27+18=45 | 6+4=10 | no |
+| GBFS | S→B→G→P | P→I→L→D | 3+3=6 | 18+18=36 | 4+4=8 | no |
+| **A*** | S→B→F→G→P | P→J→L→D | 4+3=7 | 17+9=**26** | 7+5=12 | **yes** |
 
 ![Total cost, hops and nodes expanded](outputs/comparison_chart.png)
 
